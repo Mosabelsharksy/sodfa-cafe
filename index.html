@@ -31,6 +31,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;background:var(--abyss)}
 body{margin:0;background:var(--abyss);color:var(--pearl);font-family:var(--f-body);font-size:16px;line-height:1.7;overflow-x:hidden;
   padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px))}
@@ -556,7 +557,7 @@ try{ if(window.THREE){
   const T=THREE,mobile=innerWidth<760;
   const renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:1.75));
-  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.95;
   renderer.setClearColor(0x04141a);
   const scene=new T.Scene();scene.fog=new T.FogExp2(0x062a33,0.055);
   const camera=new T.PerspectiveCamera(45,1,.1,200);
@@ -564,14 +565,14 @@ try{ if(window.THREE){
   // environment for pearly reflections
   const envS=new T.Scene();
   const eg=new T.SphereGeometry(20,32,16),ec=[];const ep=eg.attributes.position;
-  for(let i=0;i<ep.count;i++){const y=ep.getY(i)/20;const c=new T.Color().setHSL(.5+y*.08,.5,.12+Math.max(y,0)*.65);ec.push(c.r,c.g,c.b)}
+  for(let i=0;i<ep.count;i++){const y=ep.getY(i)/20;const c=new T.Color().setHSL(.5+y*.08,.5,.07+Math.max(y,0)*.45);ec.push(c.r,c.g,c.b)}
   eg.setAttribute('color',new T.Float32BufferAttribute(ec,3));
   envS.add(new T.Mesh(eg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide})));
   [[0,18,0,0xffffff,8],[12,6,6,0xffc0d0,4],[-12,5,4,0xb0fff0,4]].forEach(([x,y,z,c,s])=>{const m=new T.Mesh(new T.PlaneGeometry(s,s),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);envS.add(m)});
   const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(envS,.04).texture;
 
   scene.add(new T.HemisphereLight(0x9fe8e4,0x05202a,.7));
-  const key=new T.DirectionalLight(0xffffff,1.4);key.position.set(2,10,4);scene.add(key);
+  const key=new T.DirectionalLight(0xffffff,.85);key.position.set(2,10,4);scene.add(key);
   const pinkL=new T.PointLight(0xff9fb8,1.2,14,2);pinkL.position.set(-4,2,3);scene.add(pinkL);
 
   // scallop valve geometry
@@ -587,7 +588,7 @@ try{ if(window.THREE){
       pos.push(r*Math.sin(th),sign*dome,r*Math.cos(th));
       // nacre colours
       const w=.5+.5*Math.sin(u*7+v*3);
-      tmp.copy(cA).lerp(sign>0?cB:cC,.35+.35*w).lerp(cD,u*u*.35*(sign>0?1:.4)).lerp(cA,ridge*.25);
+      tmp.copy(cA).lerp(sign>0?cB:cC,.55+.4*w).lerp(cD,u*u*.35*(sign>0?1:.4)).lerp(cA,ridge*.25);
       col.push(tmp.r,tmp.g,tmp.b);
     }
     for(let iu=0;iu<su;iu++)for(let iv=0;iv<sv;iv++){const a=iu*(sv+1)+iv,b=a+sv+1;idx.push(a,b,a+1,b,b+1,a+1)}
@@ -636,7 +637,7 @@ try{ if(window.THREE){
   pg.setAttribute('position',new T.Float32BufferAttribute(pp,3));
   const plank=new T.Points(pg,new T.PointsMaterial({color:0xcff7f0,size:.035,transparent:true,opacity:.7}));scene.add(plank);
 
-  function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?62:45;camera.updateProjectionMatrix()}
+  function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?60:45;if(w<h)camera.setViewOffset(w,h,0,h*.2,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix()}
   addEventListener('resize',resize);resize();
 
   let px=0,py=0,gx0=null,gy0=null;
