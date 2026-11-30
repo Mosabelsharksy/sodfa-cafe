@@ -579,7 +579,7 @@ try{ if(window.THREE){
   const Rr=2.6,NR=13;
   function valve(sign){
     const su=36,sv=72,pos=[],col=[],idx=[];
-    const cA=new T.Color('#fff4ec'),cB=new T.Color('#f4b3c4'),cC=new T.Color('#a9e3dc'),cD=new T.Color('#e9a27c'),tmp=new T.Color();
+    const cA=new T.Color('#fbe6dc'),cB=new T.Color('#ec8fa8'),cC=new T.Color('#6fd0c6'),cD=new T.Color('#d9825a'),tmp=new T.Color();
     for(let iu=0;iu<=su;iu++)for(let iv=0;iv<=sv;iv++){
       const u=iu/su,v=iv/sv*2-1,th=v*1.12;
       const ridge=Math.pow(Math.abs(Math.cos(v*NR*Math.PI/2)),.7);
@@ -589,11 +589,11 @@ try{ if(window.THREE){
       // nacre colours
       const w=.5+.5*Math.sin(u*7+v*3);
       tmp.copy(cA).lerp(sign>0?cB:cC,.55+.4*w).lerp(cD,u*u*.35*(sign>0?1:.4)).lerp(cA,ridge*.25);
-      col.push(tmp.r,tmp.g,tmp.b);
+      tmp.convertSRGBToLinear();col.push(tmp.r,tmp.g,tmp.b);
     }
     for(let iu=0;iu<su;iu++)for(let iv=0;iv<sv;iv++){const a=iu*(sv+1)+iv,b=a+sv+1;idx.push(a,b,a+1,b,b+1,a+1)}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
-    return new T.Mesh(g,new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.28,metalness:.15,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.2}));
+    return new T.Mesh(g,new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.32,metalness:.05,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.2}));
   }
   const shell=new T.Group();scene.add(shell);
   const bottom=valve(-1);shell.add(bottom);
@@ -603,7 +603,7 @@ try{ if(window.THREE){
   shell.position.set(0,-.4,-.6);shell.rotation.x=.12;
 
   // pearl
-  const pearl=new T.Mesh(new T.SphereGeometry(.62,64,48),new T.MeshPhysicalMaterial({color:0xfff6f2,roughness:.12,metalness:.05,clearcoat:1,clearcoatRoughness:.05,emissive:0xffd9e4,emissiveIntensity:.08,envMapIntensity:1.6}));
+  const pearl=new T.Mesh(new T.SphereGeometry(.62,64,48),new T.MeshPhysicalMaterial({color:0xfff6f2,roughness:.12,metalness:.05,clearcoat:1,clearcoatRoughness:.05,emissive:0xffd9e4,emissiveIntensity:.35,envMapIntensity:1.6}));
   shell.add(pearl);
   const pearlL=new T.PointLight(0xfff0e6,0,7,2);shell.add(pearlL);
   const gcv=document.createElement('canvas');gcv.width=gcv.height=128;const gx=gcv.getContext('2d');const rg=gx.createRadialGradient(64,64,0,64,64,64);
