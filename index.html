@@ -1,0 +1,688 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04141a">
+<title>صدفة كافيه</title>
+<meta property="og:title" content="صدفة كافيه · إسكندرية">
+<meta property="og:description" content="قهوه صدفه.. المنيو والطلب على واتساب">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Alexandria:wght@300;400;600;800&display=swap">
+<style>
+/* Layout: mobile-first app. Fixed 3D underwater scene (a shell opening on a pearl) behind glass sections; app-style bottom nav; menu = swipeable 3D ring. */
+:root{
+  --abyss:#04141a;
+  --deep:#072a33;
+  --teal:#2aa3a0;
+  --pearl:#f6eee6;
+  --pearl-soft:rgba(246,238,230,.72);
+  --blush:#f2b8c6;
+  --copper:#d0825a;
+  --glow:#ffd9a8;
+  --glass:rgba(5,30,38,.58);
+  --glass-hi:rgba(10,48,58,.78);
+  --line:rgba(246,238,230,.14);
+  --wa:#25d366;
+  --f-display:"Aref Ruqaa","Alexandria",serif;
+  --f-body:"Alexandria",Tahoma,"Segoe UI",sans-serif;
+  --nav-h:68px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--abyss)}
+body{margin:0;background:var(--abyss);color:var(--pearl);font-family:var(--f-body);font-size:16px;line-height:1.7;overflow-x:hidden;
+  padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px))}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blush);outline-offset:3px;border-radius:8px}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:radial-gradient(ellipse at 50% 0%,#0f4a55 0%,var(--abyss) 65%)}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--abyss);display:grid;place-items:center;transition:opacity .7s,visibility .7s}
+#intro.done{opacity:0;visibility:hidden}
+#intro .p{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3dfe4 40%,#b9d8d6 75%,#7aa 100%);box-shadow:0 0 60px rgba(255,230,240,.5);animation:breathe 1.4s ease-in-out infinite}
+#intro .p::after{content:"";position:absolute}
+#intro b{display:block;text-align:center;font-family:var(--f-display);font-size:2.4rem;margin-top:14px;color:var(--pearl)}
+@keyframes breathe{50%{transform:scale(1.12);box-shadow:0 0 90px rgba(255,230,240,.8)}}
+
+/* top */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:12px}
+.logo{font-family:var(--f-display);font-size:1.7rem;line-height:1;text-decoration:none;display:flex;align-items:center;gap:8px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.logo i{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--blush) 60%,#8bb);box-shadow:0 0 12px #fff8}
+.call{font-size:.85rem;text-decoration:none;padding:7px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:90px 40px;pointer-events:none}
+.hero *{pointer-events:auto}
+.kicker{font-size:.85rem;letter-spacing:.5px;color:var(--glow);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--glow)}
+h1{margin:0;font-family:var(--f-display);font-weight:700;line-height:1;font-size:clamp(5.5rem,30vw,11rem);
+  background:linear-gradient(110deg,#fff 0%,var(--blush) 22%,#bfe9e6 42%,#fff3dd 58%,var(--blush) 78%,#fff 100%);background-size:260% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:nacre 6s linear infinite;
+  filter:drop-shadow(0 6px 24px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(242,184,198,.25))}
+@keyframes nacre{to{background-position:-260% 0}}
+.tag{font-size:1.15rem;margin:6px 0 4px;color:var(--pearl)}
+.tag b{font-family:var(--f-display);font-size:1.4em;font-weight:400;color:var(--glow)}
+.hero p.sub{margin:0 0 22px;color:var(--pearl-soft);max-width:30em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;text-decoration:none;font-weight:600;font-size:1rem;padding:14px 22px;border-radius:16px;transition:transform .15s}
+.btn:active{transform:scale(.95)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn-pearl{background:linear-gradient(135deg,#fff,#f6e3e8 45%,#d7efec);color:#0a2a30;box-shadow:0 10px 30px rgba(242,184,198,.35)}
+.btn-wa{background:var(--wa);color:#04210f;box-shadow:0 10px 28px rgba(37,211,102,.35)}
+.btn-ghost{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.hint{margin-top:26px;font-size:.8rem;color:var(--pearl-soft);display:flex;gap:8px;align-items:center}
+.hint i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--blush);animation:sink 1.6s infinite}
+@keyframes sink{0%{transform:translateY(-6px);opacity:0}50%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+
+/* sections */
+section.s{padding-block:64px}
+.panel{background:linear-gradient(180deg,rgba(4,20,26,0) 0,rgba(4,20,26,.82) 90px,rgba(4,20,26,.9) 100%)}
+.h2{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,10vw,4rem);margin:0;line-height:1.05;text-wrap:balance}
+.h2 small{display:block;font-family:var(--f-body);font-weight:300;font-size:.9rem;color:var(--pearl-soft);margin-top:6px;line-height:1.5}
+
+/* category chips */
+.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:22px -16px 6px;padding:4px 16px}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);padding:9px 16px;border-radius:999px;font-size:.92rem;cursor:pointer;display:flex;gap:8px;align-items:center}
+.cat .dot{width:10px;height:10px;border-radius:50%}
+.cat[aria-selected="true"]{background:var(--pearl);color:#08262c;border-color:var(--pearl);font-weight:600}
+
+/* 3D ring */
+.stage{position:relative;height:330px;perspective:1000px;perspective-origin:50% 30%;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;overflow:hidden;margin-inline:-16px}
+.stage:active{cursor:grabbing}
+.ring{position:absolute;left:50%;top:26px;width:0;height:0;transform-style:preserve-3d}
+.mcard{position:absolute;width:var(--cw,150px);height:250px;left:calc(var(--cw,150px) / -2);top:0;border-radius:26px;padding:12px 10px 14px;border:1px solid var(--line);
+  background:linear-gradient(170deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 40%,rgba(4,20,26,.6));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;transition:box-shadow .3s,border-color .3s}
+.mcard svg{width:100%;height:150px;overflow:visible}
+.mcard .n{font-weight:600;font-size:.95rem;line-height:1.35;margin-top:4px}
+.mcard .pr{margin-top:auto;font-size:.82rem;padding:3px 12px;border-radius:999px;background:rgba(246,238,230,.12);font-variant-numeric:tabular-nums}
+.mcard.front{border-color:rgba(255,240,245,.6);box-shadow:0 0 0 1px rgba(255,255,255,.15),0 20px 50px -10px rgba(242,184,198,.35),inset 0 0 30px rgba(191,233,230,.12)}
+.mcard.front .pr{background:var(--pearl);color:#08262c;font-weight:600}
+.arrows{position:absolute;inset:auto 0 18px;display:flex;justify-content:space-between;padding-inline:16px;pointer-events:none}
+.arr{pointer-events:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer}
+.arr svg{width:20px;height:20px}
+.swipe{position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--pearl-soft);pointer-events:none}
+
+/* detail */
+.detail{position:relative;margin-top:6px;padding:20px;border-radius:26px;background:var(--glass-hi);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);overflow:hidden}
+.detail::before{content:"";position:absolute;inset:-40% -20% auto auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,var(--c,#f2b8c6) 0%,transparent 70%);opacity:.28;pointer-events:none;transition:background .4s}
+.d-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.d-name{font-family:var(--f-display);font-size:2rem;line-height:1.1;margin:0}
+.d-desc{color:var(--pearl-soft);margin:6px 0 14px;font-size:.92rem}
+.d-price{font-size:2.2rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d-price small{font-size:.8rem;font-weight:400;color:var(--pearl-soft);margin-inline-start:4px}
+.opts{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.seg{display:flex;background:rgba(0,0,0,.25);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;padding:8px 14px;border-radius:10px;cursor:pointer;font-size:.88rem}
+.seg button[aria-pressed="true"]{background:var(--pearl);color:#08262c;font-weight:600}
+.qty{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.25);border-radius:14px;padding:4px}
+.qty button{width:36px;height:36px;border:0;border-radius:10px;background:rgba(246,238,230,.1);font-size:1.2rem;cursor:pointer}
+.qty output{min-width:28px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.add{width:100%;margin-top:16px}
+.d-anim{animation:dIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes dIn{from{transform:translateY(10px) scale(.98);opacity:.4}to{transform:none;opacity:1}}
+
+/* drink svg animations */
+.steam path{animation:steam 2.6s ease-in-out infinite;opacity:0}
+.steam path:nth-child(2){animation-delay:.8s}.steam path:nth-child(3){animation-delay:1.6s}
+@keyframes steam{0%{transform:translateY(8px);opacity:0}40%{opacity:.7}100%{transform:translateY(-14px);opacity:0}}
+.fizz circle{animation:fizz 2.2s linear infinite}
+@keyframes fizz{from{transform:translateY(0);opacity:.9}to{transform:translateY(-46px);opacity:0}}
+.coal{animation:coal 1.8s ease-in-out infinite}
+@keyframes coal{50%{fill:#ffb347}}
+.float{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+
+/* luck */
+.luck{display:grid;gap:20px;grid-template-columns:1fr 1fr;align-items:center}
+@media (max-width:760px){.luck{grid-template-columns:1fr}}
+.scratch{position:relative;width:100%;max-width:420px;aspect-ratio:16/10;border-radius:24px;overflow:hidden;justify-self:center;
+  background:linear-gradient(135deg,#0b3a44,#0f5157 50%,#3a2030);border:1px solid var(--line);box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.prize{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:18px;gap:4px}
+.prize .big{font-family:var(--f-display);font-size:clamp(1.7rem,7vw,2.3rem);line-height:1.15;color:var(--glow)}
+.prize .code{font-size:.85rem;color:var(--pearl-soft)}
+.prize .code b{color:var(--pearl);letter-spacing:1px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .6s}
+.scratch canvas.gone{opacity:0;pointer-events:none}
+.again{margin-top:12px}
+
+/* visit */
+.visit{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:22px}
+.vc{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--glass-hi);border:1px solid var(--line);backdrop-filter:blur(10px);min-width:0}
+.vc .ic{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,#fff,#f3dde3 50%,#cfe9e6);color:#0a2a30}
+.vc .ic svg{width:24px;height:24px}
+.vc .k{font-size:.78rem;color:var(--pearl-soft)}
+.vc .v{font-weight:600;min-width:0}
+.vc .v.ltr{direction:ltr;unicode-bidi:isolate}
+.vc .go{margin-inline-start:auto;flex:none;font-size:.82rem;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:none;cursor:pointer;text-decoration:none;white-space:nowrap}
+footer{position:relative;z-index:1;padding-block:28px;text-align:center;color:var(--pearl-soft);font-size:.8rem;background:rgba(4,20,26,.95)}
+
+/* bottom nav */
+.nav{position:fixed;z-index:40;left:0;right:0;bottom:0;padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(4,22,28,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h);max-width:560px}
+.nav a,.nav button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.72rem;color:var(--pearl-soft);text-decoration:none;cursor:pointer;position:relative}
+.nav svg{width:24px;height:24px}
+.nav .on{color:var(--pearl)}
+.nav .on svg{filter:drop-shadow(0 0 8px rgba(242,184,198,.8))}
+.badge{position:absolute;top:8px;inset-inline-end:calc(50% - 22px);min-width:18px;height:18px;border-radius:999px;background:var(--blush);color:#3a1020;font-size:.7rem;font-weight:800;display:grid;place-items:center;padding:0 5px}
+.badge.pop{animation:pop .4s}
+@keyframes pop{50%{transform:scale(1.5)}}
+
+/* cart sheet */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);backdrop-filter:blur(3px)}
+.sheet{position:fixed;z-index:51;left:0;right:0;bottom:0;max-height:82vh;overflow:auto;border-radius:28px 28px 0 0;background:#06252d;border-top:1px solid var(--line);
+  padding:10px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));animation:sheet .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-family:var(--f-display);font-size:1.8rem;margin:0 0 10px}
+.line{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line .t{flex:1;min-width:0}
+.line .t small{display:block;color:var(--pearl-soft);font-size:.8rem}
+.line .p{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;margin:16px 0}
+.empty{color:var(--pearl-soft);text-align:center;padding:24px 0}
+.toast{position:fixed;z-index:60;left:50%;bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pearl);color:#08262c;font-weight:600;padding:10px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:toast 1.8s forwards;white-space:nowrap}
+@keyframes toast{0%{transform:translate(-50%,20px);opacity:0}12%,80%{transform:translate(-50%,0);opacity:1}100%{opacity:0}}
+.demo{opacity:.7}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true"><div><div class="p"></div><b>صدفة</b></div></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#home"><i></i>صدفة</a>
+    <a class="call" href="tel:01278879970">اتصل بينا</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap" id="home">
+    <div class="kicker">كافيه · إسكندرية</div>
+    <h1>صدفة</h1>
+    <div class="tag"><b>قهوه صدفه..</b> وكل قعدة هنا صدفة حلوة</div>
+    <p class="sub">قهوة مظبوطة، عصاير فريش، وشيشة على رواقة. لف المنيو بصباعك واطلب على واتساب في ثانية.</p>
+    <div class="ctas">
+      <a class="btn btn-pearl" href="#menu">افتح المنيو</a>
+      <a class="btn btn-wa" id="waHero" href="https://wa.me/201278879970" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg>
+        واتساب
+      </a>
+    </div>
+    <div class="hint"><i></i> انزل بصباعك والصدفة هتتفتح</div>
+  </section>
+
+  <section class="s panel" id="menu">
+    <div class="wrap">
+      <h2 class="h2">المنيو<small>لف العجلة يمين وشمال، اختار الحجم والعدد، وضيف لطلبك.</small></h2>
+      <div class="cats" role="tablist" aria-label="أقسام المنيو" id="cats"></div>
+      <div class="stage" id="stage" aria-roledescription="عجلة المنيو">
+        <div class="ring" id="ring"></div>
+        <div class="swipe">← اسحب →</div>
+        <div class="arrows">
+          <button class="arr" id="next" type="button" aria-label="الصنف اللي بعده"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="arr" id="prev" type="button" aria-label="الصنف اللي قبله"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="detail" id="detail" aria-live="polite">
+        <div class="d-top">
+          <div><h3 class="d-name" id="dName"></h3></div>
+          <div class="d-price" id="dPrice"></div>
+        </div>
+        <p class="d-desc" id="dDesc"></p>
+        <div class="opts">
+          <div class="seg" id="dSize" role="group" aria-label="الحجم"></div>
+          <div class="qty"><button type="button" id="qMinus" aria-label="أقل">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="أكتر">+</button></div>
+        </div>
+        <button class="btn btn-pearl add" id="addBtn" type="button">ضيف لطلبك</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s panel" id="luck" style="background:rgba(4,20,26,.9)">
+    <div class="wrap luck">
+      <div>
+        <h2 class="h2">جرّب حظك<small>اسمنا صدفة، فاحتمال تكسب حاجة. اكشط الصدفة بصباعك وشوف طلعلك إيه.</small></h2>
+      </div>
+      <div style="display:grid;justify-items:center">
+        <div class="scratch">
+          <div class="prize"><div class="big" id="prizeT"></div><div class="code">قول للكاشير كلمة <b>صدفة</b></div></div>
+          <canvas id="scr" aria-label="اكشط هنا"></canvas>
+        </div>
+        <button class="btn btn-ghost again" id="again" type="button">صدفة تانية</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="s panel" id="visit" style="background:rgba(4,20,26,.94)">
+    <div class="wrap">
+      <h2 class="h2">مستنيينك<small>صدفة كافيه، إسكندرية. مفتوحين كل يوم.</small></h2>
+      <div class="visit">
+        <div class="vc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span>
+          <div><div class="k">التليفون</div><div class="v ltr">012 7887 9970</div></div><a class="go" href="tel:01278879970">اتصل</a></div>
+        <div class="vc"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3Z"/></svg></span>
+          <div><div class="k">واتساب</div><div class="v">احجز أو اطلب</div></div><a class="go" id="waVisit" href="https://wa.me/201278879970" target="_blank" rel="noopener">ابعت</a></div>
+        <div class="vc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+          <div><div class="k">المواعيد</div><div class="v">كل يوم من 10 الصبح لـ 2 بالليل</div></div></div>
+        <div class="vc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <div><div class="k">العنوان</div><div class="v">إسكندرية</div></div><a class="go" href="https://www.google.com/maps/search/?api=1&amp;query=%D8%B5%D8%AF%D9%81%D8%A9%20%D9%83%D8%A7%D9%81%D9%8A%D9%87%20%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9" target="_blank" rel="noopener">الخريطة</a></div>
+        <div class="vc"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.5-1 1-1h2V2h-3c-3 0-4 2-4 4.3V8H8v3.5h2V22h4V11.5h2.8l.4-3.5Z"/></svg></span>
+          <div><div class="k">فيسبوك</div><div class="v">صدفة كافيه</div></div><a class="go" href="https://www.facebook.com/profile.php?id=100064317866686" target="_blank" rel="noopener">تابعنا</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>© صدفة كافيه · إسكندرية<br><span class="demo">نسخة تجريبية للعرض · الأسعار والعروض مثال</span></footer>
+
+<nav class="nav" aria-label="التنقل">
+  <div class="wrap">
+    <a href="#home" data-s="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>الرئيسية</a>
+    <a href="#menu" data-s="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6Z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1 1.2 1 2 0 3.5M12 3c-1 1.2 1 2 0 3.5"/></svg>المنيو</a>
+    <button type="button" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>طلبك<span class="badge" id="badge" hidden>0</span></button>
+    <a href="#visit" data-s="visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>مكاننا</a>
+  </div>
+</nav>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="طلبك" hidden>
+  <div class="grab"></div>
+  <h3>طلبك</h3>
+  <div id="lines"></div>
+  <div class="total" id="totalRow"><span>الإجمالي</span><span id="total">0 ج.م</span></div>
+  <a class="btn btn-wa" id="send" style="width:100%" href="#" target="_blank" rel="noopener">ابعت الطلب على واتساب</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s);
+const WA='201278879970';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+
+/* ================= drink art (SVG) ================= */
+let uid=0;
+function art(it){
+  const id='g'+(++uid), c=it.c, k=it.k;
+  if(k==='mug'){
+    const foam=it.foam?`<ellipse cx="60" cy="72" rx="30" ry="7" fill="${it.foam}"/>`:'';
+    const heart=it.art?`<path d="M60 76c-6-4-9-7-6-10 2-2 5-1 6 1 1-2 4-3 6-1 3 3 0 6-6 10Z" fill="#f6eadb" opacity=".9"/>`:'';
+    return `<svg viewBox="0 0 120 150" aria-hidden="true"><g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M48 52c-6-8 6-12 0-22"/><path d="M60 50c-6-8 6-12 0-22"/><path d="M72 52c-6-8 6-12 0-22"/></g>
+    <g class="float"><ellipse cx="60" cy="128" rx="46" ry="9" fill="#e9e2da"/><ellipse cx="60" cy="126" rx="34" ry="5" fill="#cfc6bc"/>
+    <path d="M88 82h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#f6eee6" stroke-width="6"/>
+    <path d="M28 70h64l-6 46a10 10 0 0 1-10 9H44a10 10 0 0 1-10-9Z" fill="#f6eee6"/><path d="M28 70h64l-1 7H29Z" fill="#fff"/>
+    <ellipse cx="60" cy="72" rx="31" ry="7.5" fill="${c}"/>${foam}${heart}
+    <path d="M36 80c2 18 4 30 8 38" stroke="#fff" stroke-width="3" opacity=".6" fill="none" stroke-linecap="round"/></g></svg>`;
+  }
+  if(k==='cup'){ // small turkish/espresso cup
+    return `<svg viewBox="0 0 120 150" aria-hidden="true"><g class="steam" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"><path d="M52 66c-5-7 5-10 0-18"/><path d="M62 64c-5-7 5-10 0-18"/><path d="M72 66c-5-7 5-10 0-18"/></g>
+    <g class="float"><ellipse cx="60" cy="126" rx="40" ry="8" fill="#e9e2da"/><path d="M82 92h4a9 9 0 0 1 0 18h-4" fill="none" stroke="${it.cupc||'#f6eee6'}" stroke-width="5"/>
+    <path d="M38 84h46l-4 32a8 8 0 0 1-8 7H50a8 8 0 0 1-8-7Z" fill="${it.cupc||'#f6eee6'}"/>${it.cupc?`<path d="M40 96h42" stroke="#f2c77a" stroke-width="2"/><path d="M41 104h40" stroke="#f2c77a" stroke-width="1.5"/>`:''}
+    <ellipse cx="61" cy="85" rx="22.5" ry="5" fill="${c}"/><ellipse cx="57" cy="84" rx="6" ry="1.4" fill="#d7b48a" opacity=".6"/></g></svg>`;
+  }
+  if(k==='glass'){
+    const layers=it.layers||[c];
+    let lay='';const top=58,bot=122,h=(bot-top)/layers.length;
+    layers.forEach((col,i)=>lay+=`<rect x="0" y="${top+i*h}" width="120" height="${h+1}" fill="${col}"/>`);
+    const ice=it.ice?`<g opacity=".55"><rect x="44" y="62" width="14" height="14" rx="3" fill="#fff" transform="rotate(14 51 69)"/><rect x="62" y="70" width="13" height="13" rx="3" fill="#fff" transform="rotate(-10 68 76)"/><rect x="50" y="84" width="12" height="12" rx="3" fill="#fff" transform="rotate(22 56 90)"/></g>`:'';
+    const mint=it.mint?`<g><path d="M70 46c8-8 16-6 18 0-6 6-12 6-18 0Z" fill="#6fcf6a"/><path d="M66 50c-8-8-16-4-16 2 6 4 12 4 16-2Z" fill="#4fb64e"/></g>`:'';
+    const fruit=it.fruit?`<circle cx="84" cy="52" r="12" fill="${it.fruit}"/><circle cx="84" cy="52" r="8" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/>`:'';
+    const cream=it.cream?`<path d="M38 58c0-10 10-16 22-16s22 6 22 16Z" fill="#fff8ef"/><path d="M48 46c4-8 20-8 24 0" fill="#fff"/><circle cx="60" cy="40" r="4" fill="${it.cream}"/>`:'';
+    const pearl=it.pearls?`<g fill="#2a1a20">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${44+i*5.5}" cy="${116-(i%2)*4}" r="3.2"/>`).join('')}</g>`:'';
+    return `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="${id}"><path d="M38 56h44l-5 66a6 6 0 0 1-6 5H49a6 6 0 0 1-6-5Z"/></clipPath></defs>
+    <g class="float"><ellipse cx="60" cy="132" rx="30" ry="5" fill="#000" opacity=".25"/>
+    <path d="M70 20 62 120" stroke="${it.straw||'#f2b8c6'}" stroke-width="5" stroke-linecap="round"/>
+    <g clip-path="url(#${id})">${lay}${ice}${pearl}<g class="fizz" fill="#fff" opacity=".7"><circle cx="50" cy="118" r="1.6"/><circle cx="66" cy="112" r="1.3" style="animation-delay:.7s"/><circle cx="58" cy="120" r="1.8" style="animation-delay:1.4s"/></g></g>
+    <path d="M36 50h48l-6 72a7 7 0 0 1-7 6H49a7 7 0 0 1-7-6Z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.65)" stroke-width="2"/>
+    <path d="M43 60l4 58" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>${cream}${mint}${fruit}</g></svg>`;
+  }
+  if(k==='shisha'){
+    return `<svg viewBox="0 0 120 150" aria-hidden="true"><g class="steam" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" opacity=".6"><path d="M58 14c-8-6 4-10-2-16"/><path d="M66 16c-8-6 4-10-2-16"/></g>
+    <g class="float"><path d="M50 24h20l-3 10H53Z" fill="#c8c0b6"/><rect x="48" y="20" width="24" height="5" rx="2" fill="#e6ddd2"/>
+    <rect class="coal" x="52" y="15" width="7" height="5" rx="1.5" fill="#ff6b3d"/><rect class="coal" x="61" y="15" width="7" height="5" rx="1.5" fill="#ff6b3d" style="animation-delay:.6s"/>
+    <rect x="57" y="34" width="6" height="40" fill="#d4a24c"/><ellipse cx="60" cy="56" rx="14" ry="4" fill="#e8c06a"/>
+    <path d="M60 74c-22 4-28 22-22 38 4 10 40 10 44 0 6-16 0-34-22-38Z" fill="${it.vase}"/><path d="M44 96c2 8 6 12 12 14" stroke="#fff" stroke-width="3" opacity=".4" fill="none" stroke-linecap="round"/>
+    <path d="M70 62c22 2 30 20 26 40s6 26 12 18" fill="none" stroke="#2c2c34" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="126" rx="26" ry="5" fill="#000" opacity=".25"/></g></svg>`;
+  }
+  // plate desserts
+  let top='';
+  if(it.d==='waffle') top=`<rect x="34" y="86" width="52" height="28" rx="6" fill="#d9a24f"/><g stroke="#b5812f" stroke-width="2.5">${[0,1,2,3].map(i=>`<path d="M${42+i*12} 88v24"/>`).join('')}<path d="M36 96h48M36 104h48"/></g><path d="M40 86c6 10 12-4 20 6s14-6 22 2" fill="none" stroke="#4a2614" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="80" r="5" fill="#f5e3c0"/><circle cx="52" cy="82" r="4" fill="#f5e3c0"/>`;
+  else if(it.d==='cheese') top=`<path d="M30 112 90 112 90 88 30 100Z" fill="#f7e6c4"/><path d="M30 112 30 100 90 88 90 94 30 106Z" fill="#c98f4a"/><path d="M30 100 90 88 88 82c-20 0-44 6-58 14Z" fill="${c}"/><circle cx="70" cy="82" r="5" fill="${c}"/><circle cx="58" cy="85" r="4" fill="${c}"/>`;
+  else if(it.d==='crepe') top=`<path d="M28 106c20-24 44-24 64 0Z" fill="#e7b66b"/><path d="M34 104c16-16 36-16 52 0" fill="none" stroke="#c98a3c" stroke-width="2"/><path d="M38 96c8 6 14-2 22 4s16-2 22 2" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;
+  else top=`<path d="M40 112h40l-4-28H44Z" fill="#3d1f14"/><ellipse cx="60" cy="84" rx="16" ry="5" fill="#4d2a1b"/><path d="M60 84c0 10-6 14-12 26" stroke="#2a110a" stroke-width="5" fill="none"/><circle cx="60" cy="74" r="6" fill="#e8475f"/><path d="M60 68c2-4 6-5 8-4" stroke="#4fb64e" stroke-width="2" fill="none"/>`;
+  return `<svg viewBox="0 0 120 150" aria-hidden="true"><g class="float"><ellipse cx="60" cy="116" rx="50" ry="12" fill="#f3ece4"/><ellipse cx="60" cy="114" rx="38" ry="8" fill="#e2d9cf"/>${top}</g></svg>`;
+}
+
+/* ================= menu (demo prices) ================= */
+const S2=[['عادي',0],['كبير',15]];
+const MENU=[
+ {id:'hot',name:'سخن',dot:'#c8875a',items:[
+  {n:'قهوة تركي',d:'محوجة وعلى الهادي، سادة أو مظبوط أو زيادة',p:30,k:'cup',c:'#3b2416',cupc:'#8b2a3a'},
+  {n:'إسبريسو',d:'شوت مركز من بن محمص طازة',p:40,k:'cup',c:'#2a160c'},
+  {n:'كابتشينو',d:'رغوة تقيلة ورشة كاكاو',p:55,k:'mug',c:'#9a6a40',foam:'#efdcc3',s:S2},
+  {n:'لاتيه صدفة',d:'لاتيه بالكراميل ورسمة قلب',p:60,k:'mug',c:'#b98757',foam:'#e9d2b4',art:1,s:S2},
+  {n:'هوت شوكليت',d:'شوكولاتة سايحة بالحليب',p:55,k:'mug',c:'#5a3220',s:S2},
+  {n:'شاي بالنعناع',d:'براد شاي ونعناع فريش',p:20,k:'mug',c:'#a8501c'},
+  {n:'سحلب',d:'بالمكسرات وجوز الهند',p:45,k:'mug',c:'#efe0c4',s:S2}]},
+ {id:'cold',name:'ساقع',dot:'#58c3d6',items:[
+  {n:'آيس لاتيه',d:'إسبريسو على حليب ساقع وتلج',p:65,k:'glass',layers:['#c79b6e','#e8d6bd'],ice:1,s:S2},
+  {n:'بلو لاجون',d:'لون البحر في كوباية، فوار ومنعش',p:60,k:'glass',layers:['#58c3e6','#2f8fd0'],ice:1,fruit:'#f7e15a',s:S2},
+  {n:'موهيتو',d:'ليمون ونعناع وصودا',p:55,k:'glass',c:'#cfeaa8',ice:1,mint:1,s:S2},
+  {n:'فرابيه كراميل',d:'متلج ومكريم وصوص كراميل',p:75,k:'glass',c:'#d9a066',cream:'#c07a2c',straw:'#f6eee6',s:S2},
+  {n:'لولي شيك',d:'شيك فانيليا وردي ببوبا تابيوكا',p:85,k:'glass',c:'#f3c9d6',pearls:1,cream:'#f2b8c6',straw:'#fff',s:S2},
+  {n:'آيس تي خوخ',d:'شاي متلج بالخوخ',p:50,k:'glass',c:'#e8955a',ice:1,fruit:'#ffb38a',s:S2}]},
+ {id:'juice',name:'فريش',dot:'#ffb627',items:[
+  {n:'مانجا',d:'مانجا عويس تقيلة',p:55,k:'glass',c:'#ffb627',fruit:'#ffcf5a',s:S2},
+  {n:'فراولة',d:'فراولة طازة بالحليب أو سادة',p:50,k:'glass',c:'#e8475f',fruit:'#ff6b81',s:S2},
+  {n:'ليمون نعناع',d:'فريش ومتلج',p:35,k:'glass',c:'#c4e27a',mint:1,ice:1,s:S2},
+  {n:'كوكتيل صدفة',d:'طبقات مانجا وفراولة وجوافة',p:80,k:'glass',layers:['#ffb627','#f6c3c9','#e8475f'],fruit:'#ffcf5a',s:S2},
+  {n:'أفوكادو',d:'بالعسل والمكسرات',p:85,k:'glass',c:'#a6c46a',cream:'#7a5230',s:S2}]},
+ {id:'shisha',name:'شيشة',dot:'#b68cff',items:[
+  {n:'معسل سادة',d:'حجر متظبط وفحم ما بيقطعش',p:45,k:'shisha',c:'#ddd',vase:'#3a6f8f'},
+  {n:'تفاحتين',d:'النخلة الأصلي',p:65,k:'shisha',c:'#f6eee6',vase:'#8a2a3a'},
+  {n:'بطيخ نعناع',d:'ساقع ومنعش',p:70,k:'shisha',c:'#ff9db0',vase:'#2f7a52'},
+  {n:'بلوبيري',d:'توت أزرق تقيل',p:75,k:'shisha',c:'#b6a6ff',vase:'#3a3a8f'},
+  {n:'صدفة سبيشال',d:'خلطة البيت السرية',p:95,k:'shisha',c:'#ffe1c4',vase:'#1f8a8a'}]},
+ {id:'sweet',name:'حلو',dot:'#f2b8c6',items:[
+  {n:'وافل نوتيلا',d:'وافل سخن بنوتيلا وموز',p:80,k:'plate',d:'waffle',c:'#4a2614'},
+  {n:'تشيز كيك',d:'فراولة أو بلوبيري',p:75,k:'plate',d:'cheese',c:'#e8475f'},
+  {n:'كريب لوتس',d:'كريب بصوص اللوتس والكرانش',p:90,k:'plate',d:'crepe',c:'#b5651d'},
+  {n:'مولتن كيك',d:'من بره كيك ومن جوه شوكولاتة سايحة',p:85,k:'plate',d:'molten',c:'#3d1f14'}]}
+];
+/* desserts use 'd' for both desc and kind — fix kinds */
+const DK={'وافل نوتيلا':['waffle','وافل سخن بنوتيلا وموز'],'تشيز كيك':['cheese','فراولة أو بلوبيري'],'كريب لوتس':['crepe','كريب بصوص اللوتس والكرانش'],'مولتن كيك':['molten','من بره كيك ومن جوه شوكولاتة سايحة']};
+MENU[4].items.forEach(it=>{const v=DK[it.n];it.d=v[0];it.desc=v[1]});
+MENU.forEach(c=>c.items.forEach(it=>{if(!it.desc)it.desc=it.d}));
+
+/* ================= ring carousel ================= */
+const stage=$('#stage'),ring=$('#ring'),cats=$('#cats');
+let cat=MENU[0],cards=[],N=0,step=0,R=0,rot=0,vel=0,target=null,dragging=false,moved=false,lastX=0,front=-1,sel={size:0,qty:1};
+const cw=()=>innerWidth<420?140:innerWidth<760?156:180;
+
+MENU.forEach((c,i)=>{
+  const b=document.createElement('button');b.type='button';b.className='cat';b.setAttribute('role','tab');
+  b.setAttribute('aria-selected',i?'false':'true');b.innerHTML=`<span class="dot" style="background:${c.dot}"></span>${c.name}`;
+  b.onclick=()=>{cats.querySelectorAll('.cat').forEach(x=>x.setAttribute('aria-selected','false'));b.setAttribute('aria-selected','true');build(c,true);buzz(8)};
+  cats.appendChild(b);
+});
+function build(c,spin){
+  cat=c;ring.innerHTML='';cards=[];N=c.items.length;step=360/N;
+  const w=cw();ring.style.setProperty('--cw',w+'px');stage.style.setProperty('--cw',w+'px');
+  R=Math.round((w/2)/Math.tan(Math.PI/N))+(N<6?40:22);
+  c.items.forEach((it,i)=>{
+    const el=document.createElement('div');el.className='mcard';el.setAttribute('role','button');el.tabIndex=-1;
+    el.style.transform=`rotateY(${i*step}deg) translateZ(${R}px)`;
+    el.innerHTML=art(it)+`<div class="n">${it.n}</div><div class="pr">${it.p} ج.م</div>`;
+    el.addEventListener('click',()=>{if(!moved)goTo(i)});
+    ring.appendChild(el);cards.push(el);
+  });
+  front=-1;rot=spin&&!reduce?-200:0;target=0;vel=0;
+}
+function goTo(i){let t=-i*step;t+=Math.round((rot-t)/360)*360;target=t;vel=0}
+function nudge(d){const cur=Math.round(-rot/step);goTo(cur+d);buzz(6)}
+$('#next').onclick=()=>nudge(1);$('#prev').onclick=()=>nudge(-1);
+stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')nudge(1);if(e.key==='ArrowRight')nudge(-1)});
+stage.tabIndex=0;
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.arr'))return;dragging=true;moved=false;lastX=e.clientX;vel=0;target=null;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX;lastX=e.clientX;if(Math.abs(dx)>0)moved=moved||Math.abs(dx)>3;const k=57.3/R;rot+=dx*k;vel=dx*k});
+const end=()=>{if(!dragging)return;dragging=false;setTimeout(()=>moved=false,30);if(Math.abs(vel)<.3)target=Math.round(rot/step)*step};
+stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+
+function ringTick(){
+  if(!dragging){
+    if(target!==null){rot+=(target-rot)*.12;if(Math.abs(target-rot)<.05){rot=target;target=null}}
+    else if(Math.abs(vel)>.08){rot+=vel;vel*=.93}
+    else{const s=Math.round(rot/step)*step;if(Math.abs(s-rot)>.05)target=s}
+  }
+  ring.style.transform=`translateZ(${-R}px) rotateY(${rot}deg)`;
+  const f=((Math.round(-rot/step)%N)+N)%N;
+  cards.forEach((el,i)=>{let a=((i*step+rot)%360+540)%360-180;const o=1-Math.min(Math.abs(a)/150,1)*.8;el.style.opacity=o.toFixed(2)});
+  if(f!==front){if(front>=0)buzz(5);front=f;cards.forEach((el,i)=>el.classList.toggle('front',i===f));detail()}
+}
+
+/* ================= detail panel ================= */
+const dEl=$('#detail');
+function cur(){return cat.items[front]}
+function price(){const it=cur(),s=it.s?it.s[sel.size][1]:0;return (it.p+s)*sel.qty}
+function detail(){
+  const it=cur();sel={size:0,qty:1};
+  $('#dName').textContent=it.n;$('#dDesc').textContent=it.desc;
+  const col=it.c||(it.layers&&it.layers[0])||'#f2b8c6';dEl.style.setProperty('--c',col);
+  const seg=$('#dSize');seg.innerHTML='';seg.hidden=!it.s;
+  if(it.s)it.s.forEach(([lbl,add],i)=>{const b=document.createElement('button');b.type='button';b.textContent=lbl+(add?` +${add}`:'');b.setAttribute('aria-pressed',i===0?'true':'false');
+    b.onclick=()=>{sel.size=i;seg.querySelectorAll('button').forEach((x,j)=>x.setAttribute('aria-pressed',j===i?'true':'false'));upd()};seg.appendChild(b)});
+  upd();dEl.classList.remove('d-anim');void dEl.offsetWidth;dEl.classList.add('d-anim');
+}
+function upd(){$('#qVal').textContent=sel.qty;$('#dPrice').innerHTML=price()+'<small>ج.م</small>'}
+$('#qMinus').onclick=()=>{if(sel.qty>1){sel.qty--;upd();buzz(5)}};
+$('#qPlus').onclick=()=>{if(sel.qty<20){sel.qty++;upd();buzz(5)}};
+
+/* ================= cart ================= */
+const cart=new Map();
+$('#addBtn').onclick=()=>{
+  const it=cur(),size=it.s?it.s[sel.size][0]:'',key=it.n+'|'+size,unit=it.p+(it.s?it.s[sel.size][1]:0);
+  const ex=cart.get(key)||{n:it.n,size,unit,q:0};ex.q+=sel.qty;cart.set(key,ex);
+  buzz([12,40,12]);toast(`اتضاف: ${sel.qty} × ${it.n}`);flyPearl();renderCart();
+};
+function flyPearl(){
+  if(reduce)return;const a=$('#addBtn').getBoundingClientRect(),b=$('#cartBtn').getBoundingClientRect();
+  const p=document.createElement('span');p.style.cssText=`position:fixed;z-index:70;width:18px;height:18px;border-radius:50%;pointer-events:none;left:${a.left+a.width/2-9}px;top:${a.top}px;background:radial-gradient(circle at 35% 30%,#fff,#f2b8c6 60%,#8bb);box-shadow:0 0 16px #fff`;
+  document.body.appendChild(p);
+  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top-a.top;
+  p.animate([{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx*.5}px,${dy*.2-120}px) scale(1.4)`,offset:.5},{transform:`translate(${dx}px,${dy}px) scale(.4)`}],{duration:750,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=()=>{p.remove();const bd=$('#badge');bd.classList.remove('pop');void bd.offsetWidth;bd.classList.add('pop')};
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
+function renderCart(){
+  let count=0,total=0;const L=$('#lines');L.innerHTML='';
+  cart.forEach((x,key)=>{count+=x.q;total+=x.q*x.unit;
+    const r=document.createElement('div');r.className='line';
+    r.innerHTML=`<div class="t">${x.n}<small>${x.size?x.size+' · ':''}${x.unit} ج.م</small></div><div class="qty"><button type="button" aria-label="أقل">−</button><output>${x.q}</output><button type="button" aria-label="أكتر">+</button></div><div class="p">${x.q*x.unit} ج.م</div>`;
+    const [m,p]=r.querySelectorAll('button');
+    m.onclick=()=>{x.q--;if(!x.q)cart.delete(key);renderCart()};p.onclick=()=>{x.q++;renderCart()};
+    L.appendChild(r)});
+  if(!count)L.innerHTML='<div class="empty">لسه ما اخترتش حاجة. افتح المنيو ولف العجلة.</div>';
+  $('#totalRow').hidden=!count;$('#send').hidden=!count;
+  $('#total').textContent=total+' ج.م';
+  const bd=$('#badge');bd.hidden=!count;bd.textContent=count;
+  let msg='أهلاً صدفة كافيه، عايز أطلب:\n';
+  cart.forEach(x=>msg+=`- ${x.q} × ${x.n}${x.size?' ('+x.size+')':''} = ${x.q*x.unit} ج.م\n`);
+  msg+=`الإجمالي: ${total} ج.م`;
+  $('#send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
+}
+const openSheet=v=>{$('#sheet').hidden=!v;$('#scrim').hidden=!v};
+$('#cartBtn').onclick=()=>{renderCart();openSheet(true);buzz(8)};
+$('#scrim').onclick=()=>openSheet(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openSheet(false)});
+const hello=encodeURIComponent('أهلاً صدفة كافيه، عايز أحجز / أستفسر');
+$('#waHero').href=$('#waVisit').href='https://wa.me/'+WA+'?text='+hello;
+
+/* nav highlight */
+const secs=['home','menu','visit'].map(id=>document.getElementById(id));
+function navTick(){let on='home';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.45)on=s.id});
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.s===on))}
+addEventListener('scroll',navTick,{passive:true});
+
+/* ================= scratch card ================= */
+const PRIZES=['خصم 10% على أول طلب','مشروب ساقع هدية مع أي شيشة','حلو مجاني مع طلب فوق 200 ج.م','قهوة تركي على حسابنا','دور شيشة تاني بنص التمن'];
+const scr=$('#scr'),sx=scr.getContext('2d');let scratched=false,strokes=0;
+function coverScratch(){
+  $('#prizeT').textContent=PRIZES[Math.floor(Math.random()*PRIZES.length)];
+  const r=scr.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);scr.width=r.width*dpr;scr.height=r.height*dpr;
+  sx.setTransform(dpr,0,0,dpr,0,0);sx.globalCompositeOperation='source-over';
+  const w=r.width,h=r.height,g=sx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,'#fdf7f2');g.addColorStop(.3,'#f2c6d2');g.addColorStop(.55,'#c9ece8');g.addColorStop(.8,'#f7e7cf');g.addColorStop(1,'#f2c6d2');
+  sx.fillStyle=g;sx.fillRect(0,0,w,h);
+  // shell ribs
+  sx.save();sx.translate(w/2,h*1.05);sx.strokeStyle='rgba(255,255,255,.55)';sx.lineWidth=2;
+  for(let i=-7;i<=7;i++){sx.beginPath();sx.moveTo(0,0);const a=i*.11-Math.PI/2;sx.lineTo(Math.cos(a)*h*1.2,Math.sin(a)*h*1.2);sx.stroke()}sx.restore();
+  for(let i=0;i<60;i++){sx.fillStyle=`rgba(255,255,255,${Math.random()*.5})`;sx.beginPath();sx.arc(Math.random()*w,Math.random()*h,Math.random()*1.8,0,7);sx.fill()}
+  sx.fillStyle='#5a2a3a';sx.font='700 '+Math.round(h*.16)+'px "Aref Ruqaa",serif';sx.textAlign='center';sx.textBaseline='middle';
+  sx.fillText('اكشط هنا',w/2,h*.45);sx.font='400 '+Math.round(h*.08)+'px "Alexandria",sans-serif';sx.fillStyle='#6a4050';sx.fillText('بصباعك',w/2,h*.64);
+  sx.globalCompositeOperation='destination-out';scratched=false;strokes=0;scr.classList.remove('gone');
+}
+let sp=null;
+function scrPos(e){const r=scr.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+scr.addEventListener('pointerdown',e=>{sp=scrPos(e);scr.setPointerCapture(e.pointerId)});
+scr.addEventListener('pointermove',e=>{if(!sp||scratched)return;const p=scrPos(e);sx.lineWidth=38;sx.lineCap='round';sx.beginPath();sx.moveTo(sp[0],sp[1]);sx.lineTo(p[0],p[1]);sx.stroke();sp=p;
+  if(++strokes%8===0){buzz(4);checkScratch()}});
+addEventListener('pointerup',()=>sp=null);
+function checkScratch(){
+  const d=sx.getImageData(0,0,scr.width,scr.height).data;let clear=0,tot=0;
+  for(let i=3;i<d.length;i+=64){tot++;if(d[i]<40)clear++}
+  if(clear/tot>.45){scratched=true;scr.classList.add('gone');buzz([20,60,20,60,40]);confetti()}
+}
+function confetti(){
+  if(reduce)return;const r=scr.getBoundingClientRect();
+  for(let i=0;i<34;i++){const s=document.createElement('span');const col=['#fff','#f2b8c6','#bfe9e6','#ffd9a8'][i%4];
+    s.style.cssText=`position:fixed;z-index:70;pointer-events:none;width:9px;height:9px;border-radius:50%;background:${col};left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;box-shadow:0 0 8px ${col}`;
+    document.body.appendChild(s);const a=Math.random()*Math.PI*2,d=80+Math.random()*120;
+    s.animate([{transform:'translate(0,0)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+60}px) scale(.3)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>s.remove()}
+}
+$('#again').onclick=()=>{coverScratch();buzz(8)};
+
+/* ================= THREE: shell on the sea floor ================= */
+let sceneTick=()=>{};
+const canvas=$('#scene');
+try{ if(window.THREE){
+  const T=THREE,mobile=innerWidth<760;
+  const renderer=new T.WebGLRenderer({canvas,antialias:!mobile,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.5:1.75));
+  renderer.outputEncoding=T.sRGBEncoding;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
+  renderer.setClearColor(0x04141a);
+  const scene=new T.Scene();scene.fog=new T.FogExp2(0x062a33,0.055);
+  const camera=new T.PerspectiveCamera(45,1,.1,200);
+
+  // environment for pearly reflections
+  const envS=new T.Scene();
+  const eg=new T.SphereGeometry(20,32,16),ec=[];const ep=eg.attributes.position;
+  for(let i=0;i<ep.count;i++){const y=ep.getY(i)/20;const c=new T.Color().setHSL(.5+y*.08,.5,.12+Math.max(y,0)*.65);ec.push(c.r,c.g,c.b)}
+  eg.setAttribute('color',new T.Float32BufferAttribute(ec,3));
+  envS.add(new T.Mesh(eg,new T.MeshBasicMaterial({vertexColors:true,side:T.BackSide})));
+  [[0,18,0,0xffffff,8],[12,6,6,0xffc0d0,4],[-12,5,4,0xb0fff0,4]].forEach(([x,y,z,c,s])=>{const m=new T.Mesh(new T.PlaneGeometry(s,s),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);envS.add(m)});
+  const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(envS,.04).texture;
+
+  scene.add(new T.HemisphereLight(0x9fe8e4,0x05202a,.7));
+  const key=new T.DirectionalLight(0xffffff,1.4);key.position.set(2,10,4);scene.add(key);
+  const pinkL=new T.PointLight(0xff9fb8,1.2,14,2);pinkL.position.set(-4,2,3);scene.add(pinkL);
+
+  // scallop valve geometry
+  const Rr=2.6,NR=13;
+  function valve(sign){
+    const su=36,sv=72,pos=[],col=[],idx=[];
+    const cA=new T.Color('#fff4ec'),cB=new T.Color('#f4b3c4'),cC=new T.Color('#a9e3dc'),cD=new T.Color('#e9a27c'),tmp=new T.Color();
+    for(let iu=0;iu<=su;iu++)for(let iv=0;iv<=sv;iv++){
+      const u=iu/su,v=iv/sv*2-1,th=v*1.12;
+      const ridge=Math.pow(Math.abs(Math.cos(v*NR*Math.PI/2)),.7);
+      const r=Rr*u*(.93+.07*ridge*u);
+      const dome=Rr*.36*Math.sin(Math.PI*Math.pow(u,.85))*Math.cos(v*1.25)+Rr*.05*ridge*u*(1-u*.6);
+      pos.push(r*Math.sin(th),sign*dome,r*Math.cos(th));
+      // nacre colours
+      const w=.5+.5*Math.sin(u*7+v*3);
+      tmp.copy(cA).lerp(sign>0?cB:cC,.35+.35*w).lerp(cD,u*u*.35*(sign>0?1:.4)).lerp(cA,ridge*.25);
+      col.push(tmp.r,tmp.g,tmp.b);
+    }
+    for(let iu=0;iu<su;iu++)for(let iv=0;iv<sv;iv++){const a=iu*(sv+1)+iv,b=a+sv+1;idx.push(a,b,a+1,b,b+1,a+1)}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+    return new T.Mesh(g,new T.MeshPhysicalMaterial({vertexColors:true,side:T.DoubleSide,roughness:.28,metalness:.15,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:1.2}));
+  }
+  const shell=new T.Group();scene.add(shell);
+  const bottom=valve(-1);shell.add(bottom);
+  const lid=new T.Group();lid.add(valve(1));shell.add(lid);
+  // hinge ears
+  const ear=new T.Mesh(new T.BoxGeometry(1.4,.18,.5),new T.MeshPhysicalMaterial({color:0xf2c8c0,roughness:.4,clearcoat:.6}));ear.position.set(0,0,.1);shell.add(ear);
+  shell.position.set(0,-.4,-.6);shell.rotation.x=.12;
+
+  // pearl
+  const pearl=new T.Mesh(new T.SphereGeometry(.62,64,48),new T.MeshPhysicalMaterial({color:0xfff6f2,roughness:.12,metalness:.05,clearcoat:1,clearcoatRoughness:.05,emissive:0xffd9e4,emissiveIntensity:.08,envMapIntensity:1.6}));
+  shell.add(pearl);
+  const pearlL=new T.PointLight(0xfff0e6,0,7,2);shell.add(pearlL);
+  const gcv=document.createElement('canvas');gcv.width=gcv.height=128;const gx=gcv.getContext('2d');const rg=gx.createRadialGradient(64,64,0,64,64,64);
+  rg.addColorStop(0,'rgba(255,240,245,1)');rg.addColorStop(.25,'rgba(255,200,220,.4)');rg.addColorStop(1,'rgba(180,255,240,0)');gx.fillStyle=rg;gx.fillRect(0,0,128,128);
+  const halo=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(gcv),blending:T.AdditiveBlending,depthWrite:false,transparent:true,opacity:0}));halo.scale.set(4,4,1);shell.add(halo);
+
+  // sea floor with caustics
+  const floorMat=new T.ShaderMaterial({uniforms:{t:{value:0}},transparent:false,
+    vertexShader:'varying vec2 vUv;varying float vD;void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;}',
+    fragmentShader:`uniform float t;varying vec2 vUv;varying float vD;
+    void main(){vec2 p=mod(vUv*6.2831*4.,6.2831)-250.;vec2 i=p;float c=1.;float inten=.005;
+    for(int n=0;n<4;n++){float tt=t*(1.-(3.5/float(n+1)));i=p+vec2(cos(tt-i.x)+sin(tt+i.y),sin(tt-i.y)+cos(tt+i.x));c+=1./length(vec2(p.x/(sin(i.x+tt)/inten),p.y/(cos(i.y+tt)/inten)));}
+    c/=4.;c=1.17-pow(c,1.4);float v=pow(abs(c),8.);
+    vec3 sand=vec3(.05,.16,.18);vec3 col=sand+vec3(.35,.75,.72)*clamp(v,0.,1.)*.55;
+    float r=length(vUv-.5)*2.;col*=1.-smoothstep(.2,1.,r)*.85;
+    float fog=1.-exp(-vD*vD*.004);col=mix(col,vec3(.024,.165,.2),fog);
+    gl_FragColor=vec4(col,1.);}`});
+  const floor=new T.Mesh(new T.PlaneGeometry(60,60),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=-1.6;scene.add(floor);
+
+  // light rays
+  const rays=[];
+  for(let i=0;i<6;i++){const m=new T.Mesh(new T.CylinderGeometry(.15,1.6+Math.random(),16,20,1,true),new T.MeshBasicMaterial({color:0xbff5ee,transparent:true,opacity:.045,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));
+    m.position.set((Math.random()-.5)*12,6,(Math.random()-.5)*6-3);m.rotation.z=(Math.random()-.5)*.5;m.userData.p=Math.random()*6;scene.add(m);rays.push(m)}
+
+  // bubbles
+  const BN=mobile?40:70,bub=new T.InstancedMesh(new T.SphereGeometry(1,14,10),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.28,roughness:0,metalness:0,clearcoat:1,envMapIntensity:2}),BN);
+  const bd=[],dm=new T.Object3D();for(let i=0;i<BN;i++)bd.push({x:(Math.random()-.5)*12,y:Math.random()*12-2,z:(Math.random()-.5)*8-2,s:.03+Math.random()*.09,v:.6+Math.random(),p:Math.random()*6});
+  scene.add(bub);
+  // plankton
+  const pg=new T.BufferGeometry(),pp=[];for(let i=0;i<500;i++)pp.push((Math.random()-.5)*30,Math.random()*12-1.5,(Math.random()-.5)*24-4);
+  pg.setAttribute('position',new T.Float32BufferAttribute(pp,3));
+  const plank=new T.Points(pg,new T.PointsMaterial({color:0xcff7f0,size:.035,transparent:true,opacity:.7}));scene.add(plank);
+
+  function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<h?62:45;camera.updateProjectionMatrix()}
+  addEventListener('resize',resize);resize();
+
+  let px=0,py=0,gx0=null,gy0=null;
+  addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5}},{passive:true});
+  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;if(gx0===null){gx0=e.gamma;gy0=e.beta}
+    px=Math.max(-.5,Math.min(.5,(e.gamma-gx0)/50));py=Math.max(-.5,Math.min(.5,(e.beta-gy0)/50))},{passive:true});
+
+  const clock=new T.Clock();let open=0,camA=0,camY=0;
+  sceneTick=function(){
+    const t=clock.getElapsedTime()*(reduce?.2:1);
+    const intro=Math.min(1,Math.max(0,(t-.9)/1.6)),ease=intro*intro*(3-2*intro);
+    const sp=Math.min(1,scrollY/(innerHeight*.7));
+    const tgt=(reduce?.85:ease*.55+sp*.45);
+    open+=(tgt-open)*.06;
+    lid.rotation.x=-open*1.15+Math.sin(t*1.3)*.015;
+    pearl.position.set(0,.05+open*.55+Math.sin(t*1.6)*.05,Rr*.42);
+    pearl.rotation.y=t*.3;
+    pearlL.position.copy(pearl.position);pearlL.intensity=open*2.2;
+    halo.position.copy(pearl.position);halo.material.opacity=open*.75*(.85+Math.sin(t*2)*.15);
+    shell.rotation.y=Math.sin(t*.25)*.18+px*.4;
+    floorMat.uniforms.t.value=t*.35;
+    rays.forEach(m=>{m.rotation.z=Math.sin(t*.2+m.userData.p)*.2;m.material.opacity=.03+Math.sin(t*.5+m.userData.p)*.02});
+    bd.forEach((b,i)=>{b.y+=b.v*.012*(reduce?0:1);if(b.y>9){b.y=-1.5;b.x=(Math.random()-.5)*12}
+      dm.position.set(b.x+Math.sin(t+b.p)*.15,b.y,b.z);dm.scale.setScalar(b.s);dm.updateMatrix();bub.setMatrixAt(i,dm.matrix)});
+    bub.instanceMatrix.needsUpdate=true;
+    plank.rotation.y=t*.01;plank.position.y=Math.sin(t*.3)*.2;
+    // camera: dolly + orbit with scroll, parallax from pointer/tilt
+    const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),s=scrollY/max;
+    camA+=((s*1.4+px*.35)-camA)*.06;camY+=((2.1+s*3.5-py*.8)-camY)*.06;
+    const dist=(innerWidth<innerHeight?8.4:7)-s*1.5;
+    camera.position.set(Math.sin(camA)*dist,camY,Math.cos(camA)*dist);
+    camera.lookAt(0,.2+s*-.5,.4);
+    renderer.render(scene,camera);
+  };
+}}catch(err){console.warn(err)}
+
+/* ================= boot ================= */
+build(MENU[0],false);coverScratch();renderCart();navTick();
+function loop(){requestAnimationFrame(loop);ringTick();sceneTick()}
+loop();
+let lastW=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lastW){lastW=innerWidth;const f=front;build(cat,false);if(f>=0)goTo(f)}});
+const done=()=>setTimeout(()=>$('#intro').classList.add('done'),700);
+if(document.readyState==='complete')done();else addEventListener('load',done);
+setTimeout(()=>$('#intro').classList.add('done'),3500);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!scratched&&strokes===0)coverScratch()});
+})();
+</script>
+</body>
+</html>
