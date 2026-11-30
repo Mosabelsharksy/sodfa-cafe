@@ -599,11 +599,11 @@ try{ if(window.THREE){
   const bottom=valve(-1);shell.add(bottom);
   const lid=new T.Group();lid.add(valve(1));shell.add(lid);
   // hinge ears
-  const ear=new T.Mesh(new T.BoxGeometry(1.4,.18,.5),new T.MeshPhysicalMaterial({color:0xf2c8c0,roughness:.4,clearcoat:.6}));ear.position.set(0,0,.1);shell.add(ear);
+  const ear=new T.Mesh(new T.BoxGeometry(1.4,.18,.5),new T.MeshPhysicalMaterial({color:0xf2c8c0,roughness:.4,clearcoat:.6}));ear.position.set(0,0,.1);
   shell.position.set(0,-.4,-.6);shell.rotation.x=.12;
 
   // pearl
-  const pearl=new T.Mesh(new T.SphereGeometry(.62,64,48),new T.MeshPhysicalMaterial({color:0xfff6f2,roughness:.12,metalness:.05,clearcoat:1,clearcoatRoughness:.05,emissive:0xffd9e4,emissiveIntensity:.35,envMapIntensity:1.6}));
+  const pearl=new T.Mesh(new T.SphereGeometry(.48,64,48),new T.MeshPhysicalMaterial({color:0xfff6f2,roughness:.12,metalness:.05,clearcoat:1,clearcoatRoughness:.05,emissive:0xffe4ee,emissiveIntensity:.6,envMapIntensity:1.6}));
   shell.add(pearl);
   const pearlL=new T.PointLight(0xfff0e6,0,7,2);shell.add(pearlL);
   const gcv=document.createElement('canvas');gcv.width=gcv.height=128;const gx=gcv.getContext('2d');const rg=gx.createRadialGradient(64,64,0,64,64,64);
@@ -667,7 +667,7 @@ try{ if(window.THREE){
     // camera: dolly + orbit with scroll, parallax from pointer/tilt
     const max=Math.max(1,document.documentElement.scrollHeight-innerHeight),s=scrollY/max;
     camA+=((s*1.4+px*.35)-camA)*.06;camY+=((2.1+s*3.5-py*.8)-camY)*.06;
-    const dist=(innerWidth<innerHeight?8.4:7)-s*1.5;
+    const dist=(innerWidth<innerHeight?10.5:7.5)-s*1.5;
     camera.position.set(Math.sin(camA)*dist,camY,Math.cos(camA)*dist);
     camera.lookAt(0,.2+s*-.5,.4);
     renderer.render(scene,camera);
