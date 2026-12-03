@@ -69,9 +69,9 @@ a{color:inherit}
   box-shadow:inset -3px 0 6px rgba(0,0,0,.35),inset 3px 0 6px rgba(255,180,140,.08)}
 .pil::after{content:"";position:absolute;top:0;bottom:0;right:100%;width:12px;background:#5e2a18;transform-origin:right;transform:rotateY(90deg)}
 .sc{position:absolute;left:50%;top:30%;width:8px;height:20px;margin-left:-4px;background:#0c0c0d;border-radius:2px;transform:translateZ(6px);box-shadow:0 0 0 1px #000}
-.sc::before,.sc::after{content:"";position:absolute;left:50%;width:46px;height:78px;transform:translateX(-50%);opacity:0;transition:opacity .7s;pointer-events:none}
-.sc::before{bottom:100%;background:radial-gradient(ellipse 30% 100% at 50% 100%,rgba(255,226,184,.95),rgba(255,201,138,.45) 35%,transparent 75%)}
-.sc::after{top:100%;background:radial-gradient(ellipse 30% 100% at 50% 0%,rgba(255,226,184,.95),rgba(255,201,138,.45) 35%,transparent 75%)}
+.sc::before,.sc::after{content:"";position:absolute;left:50%;width:60px;height:96px;transform:translateX(-50%);opacity:0;transition:opacity .7s;pointer-events:none}
+.sc::before{bottom:100%;background:radial-gradient(ellipse 30% 100% at 50% 100%,rgba(255,236,200,1),rgba(255,201,138,.6) 35%,transparent 78%)}
+.sc::after{top:100%;background:radial-gradient(ellipse 30% 100% at 50% 0%,rgba(255,236,200,1),rgba(255,201,138,.6) 35%,transparent 78%)}
 .sc.on::before,.sc.on::after{opacity:1}
 .amb .sc.on::before,.amb .sc.on::after{animation:hum 4s ease-in-out infinite}
 @keyframes hum{50%{opacity:.82}}
@@ -134,7 +134,8 @@ section.s{padding-block:56px;border-top:1px solid var(--line)}
 .card{flex:none;width:var(--cw);scroll-snap-align:center;border-radius:24px;padding:14px 14px 16px;cursor:pointer;position:relative;
   background:linear-gradient(170deg,var(--char-3),var(--char-2) 60%);border:1px solid var(--line);transform-origin:50% 60%;will-change:transform;text-align:center}
 .card .art{height:170px;display:grid;place-items:center;margin-top:-4px}
-.card .art svg{height:100%;width:auto;overflow:visible}
+.card .art{overflow:hidden}
+.card .art svg{height:170px;width:auto;max-width:100%;display:block}
 .card h3{margin:2px 0 0;font-size:1.15rem;font-weight:600}
 .card p{margin:2px 0 12px;color:var(--mute);font-size:.82rem;min-height:2.6em;line-height:1.35}
 .card .row{display:flex;align-items:center;justify-content:space-between}
@@ -211,7 +212,7 @@ footer .brand{font-family:var(--f-sign);letter-spacing:.4em;color:var(--sign);fo
 .sheet h3{margin:0;font-size:1.5rem;font-weight:800}
 .sheet .inner{max-width:520px;margin:0 auto}
 .d-art{height:190px;display:grid;place-items:center}
-.d-art svg{height:100%;width:auto}
+.d-art svg{height:190px;width:auto;max-width:100%;display:block}
 .opts{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}
 .seg{display:flex;background:rgba(0,0,0,.3);border-radius:12px;padding:4px;gap:4px}
 .seg button{border:0;background:none;padding:8px 14px;border-radius:9px;cursor:pointer;font-size:.88rem}
